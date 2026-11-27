@@ -18,7 +18,14 @@
           <mesh filename="package://staubli_description/meshes/collision/base_link.stl"/>
         </geometry>
       </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="12.0"/>
+        <inertia ixx="0.068043" ixy="0" ixz="0"
+                 iyy="0.068043" iyz="0" izz="0.071286"/>
+      </inertial>
     </link>
+
     <link name="${prefix}link_1">
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -33,7 +40,14 @@
           <mesh filename="package://staubli_description/meshes/collision/link_1.stl"/>
         </geometry>
       </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="13.0"/>
+        <inertia ixx="0.075518083" ixy="0" ixz="0"
+                 iyy="0.080302083" iyz="0" izz="0.073432667"/>
+      </inertial>
     </link>
+
     <link name="${prefix}link_2">
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -48,7 +62,14 @@
           <mesh filename="package://staubli_description/meshes/collision/link_2.stl"/>
         </geometry>
       </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="11.0"/>
+        <inertia ixx="0.090291667" ixy="0" ixz="0"
+                 iyy="0.095058333" iyz="0" izz="0.031166667"/>
+      </inertial>
     </link>
+
     <link name="${prefix}link_3">
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -63,7 +84,14 @@
           <mesh filename="package://staubli_description/meshes/collision/link_3.stl"/>
         </geometry>
       </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="7.0"/>
+        <inertia ixx="0.02625" ixy="0" ixz="0"
+                 iyy="0.02625" iyz="0" izz="0.02625"/>
+      </inertial>
     </link>
+
     <link name="${prefix}link_4">
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -78,7 +106,14 @@
           <mesh filename="package://staubli_description/meshes/collision/link_4.stl"/>
         </geometry>
       </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="6.0"/>
+        <inertia ixx="0.0298" ixy="0" ixz="0"
+                 iyy="0.02845" iyz="0" izz="0.01825"/>
+      </inertial>
     </link>
+
     <link name="${prefix}link_5">
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -93,7 +128,14 @@
           <mesh filename="package://staubli_description/meshes/collision/link_5.stl"/>
         </geometry>
       </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="2.7"/>
+        <inertia ixx="0.006165" ixy="0" ixz="0"
+                 iyy="0.0051426" iyz="0" izz="0.0091026"/>
+      </inertial>
     </link>
+
     <link name="${prefix}link_6">
       <visual>
         <origin xyz="0 0 0" rpy="0 0 0"/>
@@ -108,6 +150,12 @@
           <mesh filename="package://staubli_description/meshes/collision/link_6.stl"/>
         </geometry>
       </collision>
+      <inertial>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.5"/>
+        <inertia ixx="0.000076042" ixy="0" ixz="0"
+                 iyy="0.000076042" iyz="0" izz="0.0001"/>
+      </inertial>
     </link>
 
     <!-- joints: main serial chain -->
@@ -120,47 +168,70 @@
       (1) effort limit = 126 Nm if floor mounted
       (2) effort limit = 40 Nm if wall mounted -->
       <!-- nominal velocity limits are used -->
-      <limit lower="${radians(-180)}" upper="${radians(180)}" effort="126.0" velocity="${radians(435)}" />
+      <limit lower="${radians(-180)}"
+             upper="${radians(180)}"
+             effort="126.0"
+             velocity="${radians(435)}" />
     </joint>
+
     <joint name="${prefix}joint_2" type="revolute">
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <parent link="${prefix}link_1"/>
       <child link="${prefix}link_2"/>
       <axis xyz="0 1 0"/>
       <!-- nominal velocity limits are used -->
-      <limit lower="${radians(-127.5)}" upper="${radians(127.5)}" effort="47.0" velocity="${radians(385)}" />
+      <limit lower="${radians(-127.5)}"
+             upper="${radians(127.5)}"
+             effort="47.0"
+             velocity="${radians(385)}" />
     </joint>
+
     <joint name="${prefix}joint_3" type="revolute">
       <origin xyz="0 0.02 0.40" rpy="0 0 0"/>
       <parent link="${prefix}link_2"/>
       <child link="${prefix}link_3"/>
       <axis xyz="0 1 0"/>
       <!-- nominal velocity limits are used -->
-      <limit lower="${radians(-152.5)}" upper="${radians(152.5)}" effort="32.0" velocity="${radians(500)}" />
+      <limit lower="${radians(-152.5)}"
+             upper="${radians(152.5)}"
+             effort="32.0"
+             velocity="${radians(500)}" />
     </joint>
+
     <joint name="${prefix}joint_4" type="revolute">
       <origin xyz="0 0 0" rpy="0 0 0"/>
       <parent link="${prefix}link_3"/>
       <child link="${prefix}link_4"/>
       <axis xyz="0 0 1"/>
       <!-- nominal velocity limits are used -->
-      <limit lower="${radians(-270.0)}" upper="${radians(270.0)}" effort="7.0" velocity="${radians(995)}" />
+      <limit lower="${radians(-270.0)}"
+             upper="${radians(270.0)}"
+             effort="7.0"
+             velocity="${radians(995)}" />
     </joint>
+
     <joint name="${prefix}joint_5" type="revolute">
       <origin xyz="0 0 0.45" rpy="0 0 0"/>
       <parent link="${prefix}link_4"/>
       <child link="${prefix}link_5"/>
       <axis xyz="0 1 0"/>
       <!-- nominal velocity limits are used -->
-      <limit lower="${radians(-121.0)}" upper="${radians(132.5)}" effort="8.0" velocity="${radians(1065)}" />
+      <limit lower="${radians(-121.0)}"
+             upper="${radians(132.5)}"
+             effort="8.0"
+             velocity="${radians(1065)}" />
     </joint>
+
     <joint name="${prefix}joint_6" type="revolute">
       <origin xyz="0 0 0.07" rpy="0 0 0"/>
       <parent link="${prefix}link_5"/>
       <child link="${prefix}link_6"/>
       <axis xyz="0 0 1"/>
       <!-- nominal velocity limits are used -->
-      <limit lower="${radians(-270.0)}" upper="${radians(270.0)}" effort="2.0" velocity="${radians(1445)}" />
+      <limit lower="${radians(-270.0)}"
+             upper="${radians(270.0)}"
+             effort="2.0"
+             velocity="${radians(1445)}" />
     </joint>
 
     <!-- ROS-Industrial 'base' frame: base_link to Staubli World Coordinates transform -->
