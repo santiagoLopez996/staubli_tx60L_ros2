@@ -21,20 +21,20 @@ ARGUMENTS = [
     DeclareLaunchArgument('robot_description_topic', default_value='robot_description', description='Robot description topic.'),
     DeclareLaunchArgument('rsp_frequency', default_value='30.0', description='Robot State Publisher frequency.'),
     DeclareLaunchArgument('use_sim_time', default_value='true', description='Use simulation (Gazebo) clock if true'),
-    DeclareLaunchArgument('entity', default_value='darwin', description='Name of the robot'),
+    DeclareLaunchArgument('entity', default_value='staubli', description='Name of the robot'),
 ]
 
 # -------------------------- LAUNCH SCRIPT --------------------------------#
 
 # 1. Load the robot descruption
 def get_robot_description():
-    pkg_darwin_ctrl = get_package_share_directory('darwin_control')
-    robot_description_path = os.path.join(pkg_darwin_ctrl, 'urdf', 'darwin_ctrl.urdf.xacro')
+    pkg_staubli_ctrl = get_package_share_directory('staubli_control')
+    robot_description_path = os.path.join(pkg_staubli_ctrl, 'urdf', 'staubli_ctrl.urdf.xacro')
     mappings = {}
     robot_description_config = process_file(robot_description_path, mappings=mappings)
     robot_desc = robot_description_config.toprettyxml(indent='  ')
     robot_desc = robot_desc.replace(
-        'package://darwin_control/', f'file://{pkg_darwin_ctrl}/'
+        'package://staubli_control/', f'file://{pkg_staubli_ctrl}/'
     )
     return robot_desc
 
@@ -42,14 +42,14 @@ def get_robot_description():
 def generate_launch_description():
     ld = LaunchDescription(ARGUMENTS)
     pkg_ros_gz_sim = get_package_share_directory('ros_gz_sim')
-    pkg_darwin_ctrl = get_package_share_directory('darwin_control')
-    pkg_darwin_gz = get_package_share_directory('darwin_gazebo')
-    gz_launch_path = PathJoinSubstitution([pkg_ros_gz_sim, 'launch', 'gz_sim.launch.py'])
+    pkg_staubli_ctrl = get_package_share_directory('staubli_control')
+    pkg_staubli_gz = get_package_share_directory('staubli_gz')
+    gz_launch_path = PathJoinSubstitution([pkg_ros_gz_sim, 'launch', 'staubli_gz.launch.py'])
     world_name = LaunchConfiguration('world_name')
     ros_bridge = LaunchConfiguration('ros_bridge')
-    world_path = PathJoinSubstitution([pkg_darwin_gz,'worlds',world_name])
-    controller_config_path = os.path.join(pkg_darwin_ctrl, 'config', 'darwin_controller_manager.yaml')
-    bridge_config_file_path = os.path.join(pkg_darwin_gz, 'config', 'bridge_config.yaml')
+    world_path = PathJoinSubstitution([pkg_staubli_gz,'worlds',world_name])
+    controller_config_path = os.path.join(pkg_staubli_ctrl, 'config', 'controller_manager.yaml')
+    bridge_config_file_path = os.path.join(pkg_staubli_gz, 'config', 'bridge_config.yaml')
 
     # 3. Launch Gazebo
     ld.add_action(
@@ -69,7 +69,7 @@ def generate_launch_description():
                 executable='parameter_bridge',
                 arguments=['/clock@rosgraph_msgs/msg/Clock[ignition.msgs.Clock'],
                 output='screen',
-                namespace='darwin_gz_sim',
+                namespace='staubli_gz',
                 condition=IfCondition(ros_bridge),
             ),
     )
@@ -105,7 +105,7 @@ def generate_launch_description():
     initial_pose_z = LaunchConfiguration('initial_pose_z')
     initial_pose_yaw = LaunchConfiguration('initial_pose_yaw')
     robot_description_topic = LaunchConfiguration('robot_description_topic')
-    darwin_gz_spawn = Node(
+    staubli_gz_spawn = Node(
             package='ros_gz_sim',
             executable='create',
             arguments=[
@@ -121,7 +121,7 @@ def generate_launch_description():
             output='screen',
         )
     ld.add_action(
-        darwin_gz_spawn
+        staubli_gz_spawn
     )
 
     # 7. Start and execute the controllers
@@ -131,18 +131,18 @@ def generate_launch_description():
         arguments=['joint_state_broadcaster'],
     )
 
-    darwin_controller_spawner_general = Node(
+    staubli_controller_spawner_general = Node(
         package='controller_manager',
         executable='spawner',
         arguments=['joint_trajectory_controller_general',
-                   '--param-file',
-                   controller_config_path,
+                    '--param-file',
+                    controller_config_path,
         ],
     )
 
     ld.add_action(RegisterEventHandler(
             event_handler=OnProcessExit(
-                target_action=darwin_gz_spawn,
+                target_action=staubli_gz_spawn,
                 on_exit=[joint_state_broadcaster_spawner],
             )
         )
@@ -151,7 +151,7 @@ def generate_launch_description():
         RegisterEventHandler(
             event_handler=OnProcessExit(
                 target_action=joint_state_broadcaster_spawner,
-                on_exit=[darwin_controller_spawner_general],
+                on_exit=[staubli_controller_spawner_general],
             )
         )
     )
