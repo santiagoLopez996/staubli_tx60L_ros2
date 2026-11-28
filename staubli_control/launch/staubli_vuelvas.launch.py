@@ -28,13 +28,13 @@ ARGUMENTS = [
 
 # 1. Load the robot descruption
 def get_robot_description():
-    pkg_staubli_ctrl = get_package_share_directory('staubli_control')
-    robot_description_path = os.path.join(pkg_staubli_ctrl, 'urdf', 'staubli_ctrl.urdf.xacro')
+    pkg_staubli_control = get_package_share_directory('staubli_control')
+    robot_description_path = os.path.join(pkg_staubli_control, 'urdf', 'staubli_ctrl.urdf.xacro')
     mappings = {}
     robot_description_config = process_file(robot_description_path, mappings=mappings)
     robot_desc = robot_description_config.toprettyxml(indent='  ')
     robot_desc = robot_desc.replace(
-        'package://staubli_control/', f'file://{pkg_staubli_ctrl}/'
+        'package://staubli_control/', f'file://{pkg_staubli_control}/'
     )
     return robot_desc
 
