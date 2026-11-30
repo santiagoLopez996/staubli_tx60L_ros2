@@ -46,7 +46,7 @@ def main():
 
     # 2) Go to a JOINT goal (radians)
     goal = RobotState(robot_model)
-    goal.set_joint_group_positions('staubli', [3.14, 0.758, 1.0, 1.0, 0.0, 0.0])
+    goal.set_joint_group_positions('staubli', [1.715, -0.229, -1.568, -0.076, -1.394, 0.025])
     arm.set_start_state_to_current_state()
     arm.set_goal_state(robot_state=goal)
     plan_and_execute(staubli, arm, 'joint goal')
