@@ -17,4 +17,19 @@
         </plugin>
     </gazebo>
 
+  <gazebo reference="camera_link">
+    <sensor name="rgbd" type="rgbd_camera">
+      <gz_frame_id>camera_link</gz_frame_id>
+      <always_on>true</always_on>
+      <update_rate>20</update_rate>
+      <topic>rgbd</topic>
+      <camera>
+          <horizontal_fov>1.047</horizontal_fov>
+          <image><width>320</width><height>240</height></image>
+          <clip><near>0.1</near><far>20</far></clip>
+      </camera>
+    </sensor>
+  </gazebo>
+
+
 </robot>

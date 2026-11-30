@@ -9,7 +9,7 @@
             <plugin>gz_ros2_control/GazeboSimSystem</plugin>
         </hardware>
 
-        <!-- HEAD -->
+     
         <joint name="joint_1">
             <command_interface name="position">
                 <param name="min">-3.142</param>

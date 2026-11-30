@@ -158,6 +158,32 @@
       </inertial>
     </link>
 
+    <link name="camera_link">
+      <visual>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+          <box size="0.025 0.090 0.025"/>
+        </geometry>
+        <material name="aluminio_gris">
+          <color rgba="0.75 0.75 0.75 1.0"/>
+       </material>
+      </visual>
+
+      <collision>
+        <origin xyz="0 0 0" rpy="0 0 0"/>
+        <geometry>
+         <box size="0.025 0.090 0.025"/>
+        </geometry>
+      </collision>
+
+      <inertial>
+       <origin xyz="0 0 0" rpy="0 0 0"/>
+        <mass value="0.072"/>
+        <inertia ixx="0.00005235" ixy="0.0" ixz="0.0"
+                iyy="0.0000075" iyz="0.0" izz="0.00005235"/>
+      </inertial>
+    </link>    
+
     <!-- joints: main serial chain -->
     <joint name="${prefix}joint_1" type="revolute">
       <origin xyz="0 0 0.375" rpy="0 0 0"/>
@@ -232,7 +258,15 @@
              upper="${radians(270.0)}"
              effort="2.0"
              velocity="${radians(1445)}" />
+
     </joint>
+    <joint name="${prefix}camera_joint" type="fixed">
+      <origin xyz="0 0 0.01" rpy="0 0 0"/>
+      <parent link="${prefix}link_6"/>
+      <child link="${prefix}camera_link"/>
+    </joint>
+    
+
 
     <!-- ROS-Industrial 'base' frame: base_link to Staubli World Coordinates transform -->
     <link name="${prefix}base" />
