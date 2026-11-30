@@ -1,3 +1,6 @@
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
 import os
 from ament_index_python.packages import get_package_share_directory
 from launch import LaunchDescription
@@ -12,11 +15,11 @@ from xacro import process_file
 from nav2_common.launch import ReplaceString
 
 ARGUMENTS = [
-    DeclareLaunchArgument('world_name', default_value='empty.sdf', description='Name of the world to load. Match with map if using Nav2.'),
+    DeclareLaunchArgument('world_name', default_value='MiMundo.sdf', description='Name of the world to load. Match with map if using Nav2.'),
     DeclareLaunchArgument('ros_bridge', default_value='True', description='Run ROS bridge node.'),
     DeclareLaunchArgument('initial_pose_x', default_value='0.5', description='Initial x pose of rasbot in the simulation.'),
     DeclareLaunchArgument('initial_pose_y', default_value='0.0', description='Initial y pose of rasbot in the simulation.'),
-    DeclareLaunchArgument('initial_pose_z', default_value='0.35', description='Initial z pose of rasbot in the simulation.'),
+    DeclareLaunchArgument('initial_pose_z', default_value='0.05', description='Initial z pose of rasbot in the simulation.'),
     DeclareLaunchArgument('initial_pose_yaw', default_value='0.0', description='Initial yaw pose of rasbot in the simulation.'),
     DeclareLaunchArgument('robot_description_topic', default_value='robot_description', description='Robot description topic.'),
     DeclareLaunchArgument('rsp_frequency', default_value='30.0', description='Robot State Publisher frequency.'),
@@ -29,7 +32,7 @@ ARGUMENTS = [
 # 1. Load the robot descruption
 def get_robot_description():
     pkg_staubli_control = get_package_share_directory('staubli_control')
-    robot_description_path = os.path.join(pkg_staubli_control, 'urdf', 'staubli_ctrl.urdf.xacro')
+    robot_description_path = os.path.join(pkg_staubli_control, 'urdf', 'staubli_control.urdf.xacro')
     mappings = {}
     robot_description_config = process_file(robot_description_path, mappings=mappings)
     robot_desc = robot_description_config.toprettyxml(indent='  ')
@@ -44,11 +47,11 @@ def generate_launch_description():
     pkg_ros_gz_sim = get_package_share_directory('ros_gz_sim')
     pkg_staubli_ctrl = get_package_share_directory('staubli_control')
     pkg_staubli_gz = get_package_share_directory('staubli_gz')
-    gz_launch_path = PathJoinSubstitution([pkg_ros_gz_sim, 'launch', 'staubli_gz.launch.py'])
+    gz_launch_path = PathJoinSubstitution([pkg_ros_gz_sim, 'launch', 'gz_sim.launch.py'])
     world_name = LaunchConfiguration('world_name')
     ros_bridge = LaunchConfiguration('ros_bridge')
     world_path = PathJoinSubstitution([pkg_staubli_gz,'worlds',world_name])
-    controller_config_path = os.path.join(pkg_staubli_ctrl, 'config', 'controller_manager.yaml')
+    controller_config_path = os.path.join(pkg_staubli_ctrl, 'config', 'control_manager.yaml')
     bridge_config_file_path = os.path.join(pkg_staubli_gz, 'config', 'bridge_config.yaml')
 
     # 3. Launch Gazebo
@@ -69,7 +72,7 @@ def generate_launch_description():
                 executable='parameter_bridge',
                 arguments=['/clock@rosgraph_msgs/msg/Clock[ignition.msgs.Clock'],
                 output='screen',
-                namespace='staubli_gz',
+                namespace='staubli_gz_sim',
                 condition=IfCondition(ros_bridge),
             ),
     )
