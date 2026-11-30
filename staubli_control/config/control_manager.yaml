@@ -1,13 +1,22 @@
 controller_manager:
   ros__parameters:
-    update_rate: 1000 # Hz
+    use_sim_time: true
+    update_rate: 1000
 
     joint_state_broadcaster:
-      type: joint_state_broadcaster/JointStateBroadcaster 
+      type: joint_state_broadcaster/JointStateBroadcaster
+
+    joint_trajectory_controller_general:
+      type: joint_trajectory_controller/JointTrajectoryController
+
+joint_state_broadcaster:
+  ros__parameters:
+    use_sim_time: true
 
 joint_trajectory_controller_general:
   ros__parameters:
-    type: joint_trajectory_controller/JointTrajectoryController 
+    use_sim_time: true
+
     joints:
       - joint_1
       - joint_2
@@ -15,16 +24,20 @@ joint_trajectory_controller_general:
       - joint_4
       - joint_5
       - joint_6
+
     command_interfaces:
       - position
+
     state_interfaces:
       - position
       - velocity
-    action_monitor_rate: 1.0 # Defaults to 20
+
+    action_monitor_rate: 20.0
 
     allow_partial_joints_goal: true
     interpolate_from_desired_state: true
     allow_integration_in_goal_trajectories: true
+
     constraints:
-      stopped_velocity_tolerance: 0.01 # Defaults to 0.01
-      goal_time: 0.0 # Defaults to 0.0 (start immediately)
+      stopped_velocity_tolerance: 0.01
+      goal_time: 0.0

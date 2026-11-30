@@ -68,13 +68,15 @@ def generate_launch_description():
     # 4. Start bridge's clock 
     ld.add_action(
         Node(
-                package='ros_gz_bridge',
-                executable='parameter_bridge',
-                arguments=['/clock@rosgraph_msgs/msg/Clock[ignition.msgs.Clock'],
-                output='screen',
-                namespace='staubli_gz_sim',
-                condition=IfCondition(ros_bridge),
-            ),
+            package='ros_gz_bridge',
+            executable='parameter_bridge',
+            name='clock_bridge',
+            arguments=[
+                '/clock@rosgraph_msgs/msg/Clock[gz.msgs.Clock'
+            ],
+            output='screen',
+            condition=IfCondition(ros_bridge),
+        ),
     )
 
     # 5. Start robot state publisher
@@ -127,29 +129,40 @@ def generate_launch_description():
         staubli_gz_spawn
     )
 
-    # 7. Start and execute the controllers
+        # 7. Start and execute the controllers
     joint_state_broadcaster_spawner = Node(
         package='controller_manager',
         executable='spawner',
-        arguments=['joint_state_broadcaster'],
+        arguments=[
+            'joint_state_broadcaster',
+            '--controller-manager', '/controller_manager',
+            '--param-file', controller_config_path,
+            '--controller-manager-timeout', '60'
+        ],
+        output='screen',
     )
 
     staubli_controller_spawner_general = Node(
         package='controller_manager',
         executable='spawner',
-        arguments=['joint_trajectory_controller_general',
-                    '--param-file',
-                    controller_config_path,
+        arguments=[
+            'joint_trajectory_controller_general',
+            '--controller-manager', '/controller_manager',
+            '--param-file', controller_config_path,
+            '--controller-manager-timeout', '60'
         ],
+        output='screen',
     )
 
-    ld.add_action(RegisterEventHandler(
+    ld.add_action(
+        RegisterEventHandler(
             event_handler=OnProcessExit(
                 target_action=staubli_gz_spawn,
                 on_exit=[joint_state_broadcaster_spawner],
             )
         )
     )
+
     ld.add_action(
         RegisterEventHandler(
             event_handler=OnProcessExit(
@@ -158,7 +171,7 @@ def generate_launch_description():
             )
         )
     )
-
+    
     # 8. Finish and execute the bridge
     bridge_config = ReplaceString(
         source_file=bridge_config_file_path,
